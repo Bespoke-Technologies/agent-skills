@@ -10,6 +10,6 @@ export default function manifest(): MetadataRoute.Manifest {
     display: "browser",
     background_color: "#FDFDFD",
     theme_color: "#0A84FF",
-    icons: [{ src: "/brand/bas-mark-light.svg", type: "image/svg+xml" }],
+    icons: [{ src: "/brand/bas-logo-concept.png", sizes: "1786x876", type: "image/png" }],
   };
 }

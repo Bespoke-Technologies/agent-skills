@@ -8,7 +8,7 @@ import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: {
-    default: "Bespoke Agent Skills | Reliable skills for serious AI work",
+    default: "Bespoke Agent Skills | Evidence-Backed Agent Workflows",
     template: "%s | Bespoke Agent Skills",
   },
   description: SITE_DESCRIPTION,
@@ -17,11 +17,11 @@ export const metadata: Metadata = {
   alternates: { canonical: SITE_URL },
   manifest: "/manifest.webmanifest",
   icons: {
-    icon: [{ url: "/brand/bas-mark-light.svg", type: "image/svg+xml" }],
+    icon: [{ url: "/brand/bas-logo-concept.png", type: "image/png" }],
   },
   robots: { index: true, follow: true },
   openGraph: {
-    title: "Bespoke Agent Skills | Reliable skills for serious AI work",
+    title: "Bespoke Agent Skills | Evidence-Backed Agent Workflows",
     description: SITE_DESCRIPTION,
     type: "website",
     locale: "en_GB",
@@ -32,13 +32,13 @@ export const metadata: Metadata = {
         url: `${SITE_URL}/opengraph-image`,
         width: 1200,
         height: 630,
-        alt: "Bespoke Agent Skills: Reliable skills for serious AI work",
+        alt: "Bespoke Agent Skills: Evidence-Backed Agent Workflows",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Bespoke Agent Skills | Reliable skills for serious AI work",
+    title: "Bespoke Agent Skills | Evidence-Backed Agent Workflows",
     description: SITE_DESCRIPTION,
     images: [`${SITE_URL}/twitter-image`],
   },
@@ -60,7 +60,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 "@type": "Organization",
                 name: "Bespoke Technologies",
                 url: SITE_URL,
-                logo: `${SITE_URL}/brand/bas-mark-light.svg`,
+                logo: `${SITE_URL}/brand/bas-logo-concept.png`,
                 sameAs: ["https://github.com/Bespoke-Technologies/agent-skills"],
               },
               {
@@ -85,7 +85,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <div className="shell footer-grid">
             <div>
               <strong>Bespoke Agent Skills</strong>
-              <p className="muted">Reliable skills for serious AI work.</p>
+              <p className="muted">Evidence-backed agent workflows.</p>
               <p className="muted">agent-skills.bespoketech.com.ng · v0.1.0</p>
             </div>
             <nav aria-label="Footer navigation">

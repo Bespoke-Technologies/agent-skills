@@ -79,7 +79,7 @@ export function SocialCard({ title, description, label }: SocialCardProps) {
           justifyContent: "space-between",
         }}
       >
-        <span>Reliable skills for serious AI work.</span>
+        <span>Evidence-backed agent workflows.</span>
         <span>agent-skills.bespoketech.com.ng</span>
       </div>
     </div>
