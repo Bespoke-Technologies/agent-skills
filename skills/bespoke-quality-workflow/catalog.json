@@ -1,0 +1,23 @@
+{
+  "title": "Bespoke quality workflow",
+  "summary": "Take production software from repository truth to evidence-backed handoff.",
+  "version": "0.1.1",
+  "status": "stable",
+  "category": "workflow",
+  "tags": ["planning", "testing", "verification"],
+  "compatibility": ["Portable Agent Skills"],
+  "permissions": { "filesystem": "read-only", "externalWrites": "none" },
+  "networkAccess": { "required": false, "reason": "Works from repository and task evidence." },
+  "securityReview": {
+    "status": "reviewed",
+    "evidence": "Scope and external-write boundaries are explicit."
+  },
+  "updatedAt": "2026-08-02",
+  "files": [{ "path": "SKILL.md", "purpose": "Portable workflow instructions." }],
+  "installSource": "https://agent-skills.bespoketech.com.ng",
+  "featured": true,
+  "verification": {
+    "evidence": ["Structural validation and representative exercise record."],
+    "limitations": ["Does not grant deployment or publication authority."]
+  }
+}

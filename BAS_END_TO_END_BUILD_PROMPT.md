@@ -123,7 +123,7 @@ Create a production SVG manually:
 - do not auto-trace raster noise, gradients or shadows;
 - add visual regression coverage for light/dark header use.
 
-If faithful vector reconstruction is not possible without a design decision, stop and request approval rather than inventing a different logo.
+If faithful vector reconstruction is not possible without a design decision use the `assets/brand/bas-logo-concept.png`  rather than inventing a different logo the say it boldy during summary.
 
 ## Skill authoring
 
@@ -152,7 +152,7 @@ The website command builder must:
 
 - select install versus temporary use;
 - select global versus project scope where applicable;
-- select one agent or all supported agents;
+- select one agent or all supported agents with a very simple differentiation;
 - generate one correct command from typed inputs;
 - use readable long flags;
 - provide copy success and failure feedback;

@@ -1,0 +1,50 @@
+{
+  "name": "bespoke-agent-skills",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@10.34.5",
+  "engines": {
+    "node": ">=22.0.0 <25.0.0",
+    "pnpm": "10.34.5"
+  },
+  "scripts": {
+    "dev": "corepack pnpm --filter @bas/site dev",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint .",
+    "typecheck": "corepack pnpm -r typecheck",
+    "test": "vitest run",
+    "test:catalog": "vitest run tests/catalog",
+    "test:skills": "tsx scripts/validate-skills.mts",
+    "catalog:generate": "tsx scripts/catalog.mts",
+    "build": "corepack pnpm catalog:generate && corepack pnpm --filter @bas/site build",
+    "test:e2e": "corepack pnpm exec playwright test --project=chromium",
+    "test:a11y": "corepack pnpm exec playwright test apps/site/e2e/accessibility.spec.ts --project=chromium",
+    "test:commands": "tsx scripts/test-commands.mts",
+    "lighthouse": "tsx scripts/lighthouse.mts"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.12.1",
+    "@eslint/js": "9.39.5",
+    "@lhci/cli": "0.15.1",
+    "@playwright/test": "1.62.1",
+    "@testing-library/jest-dom": "7.0.0",
+    "@testing-library/dom": "10.4.1",
+    "@testing-library/react": "16.3.2",
+    "@testing-library/user-event": "14.6.1",
+    "@types/node": "26.1.2",
+    "@types/archiver": "8.0.0",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.4",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.2.12",
+    "jsdom": "30.0.1",
+    "lighthouse": "13.4.1",
+    "prettier": "3.9.6",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "tsx": "4.23.1",
+    "typescript": "5.9.3",
+    "vitest": "4.1.10"
+  }
+}

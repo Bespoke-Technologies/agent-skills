@@ -1,0 +1,23 @@
+{
+  "title": "Bespoke repository intake",
+  "summary": "Map repository truth, scope, and risk before implementation starts.",
+  "version": "0.1.1",
+  "status": "stable",
+  "category": "engineering",
+  "tags": ["repository", "risk", "architecture"],
+  "compatibility": ["Portable Agent Skills"],
+  "permissions": { "filesystem": "read-only", "externalWrites": "none" },
+  "networkAccess": { "required": false, "reason": "Uses local repository evidence first." },
+  "securityReview": {
+    "status": "reviewed",
+    "evidence": "Explicitly prevents unapproved external mutations."
+  },
+  "updatedAt": "2026-08-02",
+  "files": [{ "path": "SKILL.md", "purpose": "Portable intake instructions." }],
+  "installSource": "https://agent-skills.bespoketech.com.ng",
+  "featured": true,
+  "verification": {
+    "evidence": ["Structural validation and representative exercise record."],
+    "limitations": ["Findings depend on the accessible repository state."]
+  }
+}

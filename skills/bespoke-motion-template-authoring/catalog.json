@@ -1,0 +1,26 @@
+{
+  "title": "Bespoke motion template authoring",
+  "summary": "Author deterministic video templates from explicit manifests and reusable inputs.",
+  "version": "0.1.1",
+  "status": "beta",
+  "category": "motion",
+  "tags": ["remotion", "video", "manifest"],
+  "compatibility": ["Portable Agent Skills"],
+  "permissions": { "filesystem": "read-only", "externalWrites": "none" },
+  "networkAccess": {
+    "required": false,
+    "reason": "Requires local manifests and declared assets by default."
+  },
+  "securityReview": {
+    "status": "reviewed",
+    "evidence": "Asset, secret, and deterministic-render boundaries are explicit."
+  },
+  "updatedAt": "2026-08-02",
+  "files": [{ "path": "SKILL.md", "purpose": "Portable template-authoring instructions." }],
+  "installSource": "https://agent-skills.bespoketech.com.ng",
+  "featured": false,
+  "verification": {
+    "evidence": ["Structural validation and representative exercise record."],
+    "limitations": ["Requires a renderer and assets supplied by the host project."]
+  }
+}

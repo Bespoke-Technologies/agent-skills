@@ -1,0 +1,4 @@
+interface:
+  display_name: "Bespoke Evidence Gate"
+  short_description: "Proof mapping for truthful completion claims"
+  default_prompt: "Use $bespoke-evidence-gate to map this request to fresh evidence before claiming completion."

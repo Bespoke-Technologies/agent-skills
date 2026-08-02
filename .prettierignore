@@ -1,0 +1,12 @@
+BAS_END_TO_END_BUILD_PROMPT.md
+Bespoke_Agent_Skill_Blueprint.md
+apps/site/.next/
+apps/site/public/
+apps/site/e2e/visual.spec.ts-snapshots/
+packages/catalog/generated/
+node_modules/
+playwright-report/
+test-results/
+coverage/
+*.zip
+pnpm-lock.yaml

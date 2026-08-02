@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "skills": {
+    "bespoke-quality-workflow": {
+      "source": "C:\\Users\\hp\\Documents\\Bespoke Technologies\\agent-skills",
+      "sourceType": "local",
+      "computedHash": "eb2743abacc8b705aa097298705404afe6124ea8587f2829400234af89a62aed"
+    }
+  }
+}

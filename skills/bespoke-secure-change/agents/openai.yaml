@@ -1,0 +1,4 @@
+interface:
+  display_name: "Bespoke Secure Change"
+  short_description: "Secure boundary review for risky changes"
+  default_prompt: "Use $bespoke-secure-change to plan this authentication, data, or tenant-sensitive change safely."

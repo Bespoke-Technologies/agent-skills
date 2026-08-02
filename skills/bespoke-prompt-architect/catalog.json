@@ -1,0 +1,26 @@
+{
+  "title": "Bespoke prompt architect",
+  "summary": "Write bounded, verifiable agent missions for consequential software work.",
+  "version": "0.1.1",
+  "status": "beta",
+  "category": "prompting",
+  "tags": ["prompts", "missions", "acceptance"],
+  "compatibility": ["Portable Agent Skills"],
+  "permissions": { "filesystem": "none", "externalWrites": "none" },
+  "networkAccess": {
+    "required": false,
+    "reason": "Works from supplied objectives and constraints."
+  },
+  "securityReview": {
+    "status": "reviewed",
+    "evidence": "Explicit authority and escalation boundaries are required."
+  },
+  "updatedAt": "2026-08-02",
+  "files": [{ "path": "SKILL.md", "purpose": "Portable prompt-authoring instructions." }],
+  "installSource": "https://agent-skills.bespoketech.com.ng",
+  "featured": false,
+  "verification": {
+    "evidence": ["Structural validation and representative exercise record."],
+    "limitations": ["Prompt quality still requires task-specific human review."]
+  }
+}

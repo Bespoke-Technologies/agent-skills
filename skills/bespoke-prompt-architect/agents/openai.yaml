@@ -1,0 +1,4 @@
+interface:
+  display_name: "Bespoke Prompt Architect"
+  short_description: "Bounded verifiable agent mission specifications"
+  default_prompt: "Use $bespoke-prompt-architect to turn this objective into a bounded and verifiable agent mission."

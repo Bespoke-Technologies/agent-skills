@@ -1,0 +1,4 @@
+interface:
+  display_name: "Bespoke Motion Template Authoring"
+  short_description: "Deterministic manifest-driven video templates"
+  default_prompt: "Use $bespoke-motion-template-authoring to create a deterministic video template with an explicit manifest."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Bespoke Quality Workflow"
+  short_description: "Evidence-led software delivery workflow"
+  default_prompt: "Use $bespoke-quality-workflow to guide this software change from intake through verified handoff."

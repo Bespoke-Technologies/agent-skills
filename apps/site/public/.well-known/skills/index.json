@@ -1,0 +1,54 @@
+{
+  "format": "open-agent-skills",
+  "generatedAt": "2026-08-02T04:09:40.110Z",
+  "skills": [
+    {
+      "name": "bespoke-evidence-gate",
+      "version": "0.1.1",
+      "url": "/.well-known/skills/bespoke-evidence-gate/SKILL.md",
+      "download": "/downloads/bespoke-evidence-gate/0.1.1/bespoke-evidence-gate-0.1.1.zip"
+    },
+    {
+      "name": "bespoke-quality-workflow",
+      "version": "0.1.1",
+      "url": "/.well-known/skills/bespoke-quality-workflow/SKILL.md",
+      "download": "/downloads/bespoke-quality-workflow/0.1.1/bespoke-quality-workflow-0.1.1.zip"
+    },
+    {
+      "name": "bespoke-repository-intake",
+      "version": "0.1.1",
+      "url": "/.well-known/skills/bespoke-repository-intake/SKILL.md",
+      "download": "/downloads/bespoke-repository-intake/0.1.1/bespoke-repository-intake-0.1.1.zip"
+    },
+    {
+      "name": "bespoke-motion-render-qa",
+      "version": "0.1.1",
+      "url": "/.well-known/skills/bespoke-motion-render-qa/SKILL.md",
+      "download": "/downloads/bespoke-motion-render-qa/0.1.1/bespoke-motion-render-qa-0.1.1.zip"
+    },
+    {
+      "name": "bespoke-motion-template-authoring",
+      "version": "0.1.1",
+      "url": "/.well-known/skills/bespoke-motion-template-authoring/SKILL.md",
+      "download": "/downloads/bespoke-motion-template-authoring/0.1.1/bespoke-motion-template-authoring-0.1.1.zip"
+    },
+    {
+      "name": "bespoke-product-design",
+      "version": "0.1.1",
+      "url": "/.well-known/skills/bespoke-product-design/SKILL.md",
+      "download": "/downloads/bespoke-product-design/0.1.1/bespoke-product-design-0.1.1.zip"
+    },
+    {
+      "name": "bespoke-prompt-architect",
+      "version": "0.1.1",
+      "url": "/.well-known/skills/bespoke-prompt-architect/SKILL.md",
+      "download": "/downloads/bespoke-prompt-architect/0.1.1/bespoke-prompt-architect-0.1.1.zip"
+    },
+    {
+      "name": "bespoke-secure-change",
+      "version": "0.1.1",
+      "url": "/.well-known/skills/bespoke-secure-change/SKILL.md",
+      "download": "/downloads/bespoke-secure-change/0.1.1/bespoke-secure-change-0.1.1.zip"
+    }
+  ]
+}

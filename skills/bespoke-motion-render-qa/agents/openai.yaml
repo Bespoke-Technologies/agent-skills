@@ -1,0 +1,4 @@
+interface:
+  display_name: "Bespoke Motion Render QA"
+  short_description: "Evidence-led render and media quality checks"
+  default_prompt: "Use $bespoke-motion-render-qa to verify this render with media metadata and critical-frame inspection."

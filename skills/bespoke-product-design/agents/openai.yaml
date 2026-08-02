@@ -1,0 +1,4 @@
+interface:
+  display_name: "Bespoke Product Design"
+  short_description: "Accessible brand-aware product design review"
+  default_prompt: "Use $bespoke-product-design to design this product surface from its approved brand and accessibility constraints."

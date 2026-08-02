@@ -1,0 +1,26 @@
+{
+  "title": "Bespoke secure change",
+  "summary": "Handle auth, data, tenant, secret, and rollback-sensitive work with explicit boundaries.",
+  "version": "0.1.1",
+  "status": "beta",
+  "category": "security",
+  "tags": ["authentication", "tenancy", "migrations"],
+  "compatibility": ["Portable Agent Skills"],
+  "permissions": { "filesystem": "read-only", "externalWrites": "conditional" },
+  "networkAccess": {
+    "required": false,
+    "reason": "Plans from available code and security evidence."
+  },
+  "securityReview": {
+    "status": "reviewed",
+    "evidence": "External mutation and secret boundaries are mandatory."
+  },
+  "updatedAt": "2026-08-02",
+  "files": [{ "path": "SKILL.md", "purpose": "Portable secure-change instructions." }],
+  "installSource": "https://agent-skills.bespoketech.com.ng",
+  "featured": false,
+  "verification": {
+    "evidence": ["Structural validation and representative exercise record."],
+    "limitations": ["Does not replace a formal security assessment."]
+  }
+}

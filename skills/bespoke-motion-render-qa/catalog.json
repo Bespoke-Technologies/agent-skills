@@ -1,0 +1,23 @@
+{
+  "title": "Bespoke motion render QA",
+  "summary": "Prove video output with a real render, metadata, and critical-frame inspection.",
+  "version": "0.1.1",
+  "status": "beta",
+  "category": "motion",
+  "tags": ["render", "media", "quality"],
+  "compatibility": ["Portable Agent Skills"],
+  "permissions": { "filesystem": "read-only", "externalWrites": "none" },
+  "networkAccess": { "required": false, "reason": "Inspects locally rendered media by default." },
+  "securityReview": {
+    "status": "reviewed",
+    "evidence": "Delivery and transport boundaries are called out explicitly."
+  },
+  "updatedAt": "2026-08-02",
+  "files": [{ "path": "SKILL.md", "purpose": "Portable render-QA instructions." }],
+  "installSource": "https://agent-skills.bespoketech.com.ng",
+  "featured": false,
+  "verification": {
+    "evidence": ["Structural validation and representative exercise record."],
+    "limitations": ["Requires accessible output media and a media-inspection tool."]
+  }
+}

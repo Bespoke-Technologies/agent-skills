@@ -1,0 +1,15 @@
+# Bespoke Agent Skills
+Reliable skills for serious AI work.
+
+/skills - searchable portable skill catalogue
+/workflow - delivery lifecycle
+/standards - publishing standard
+/docs - installation and contribution guidance
+/skills/bespoke-evidence-gate - Map delivery claims to fresh, scoped proof before handoff.
+/skills/bespoke-quality-workflow - Take production software from repository truth to evidence-backed handoff.
+/skills/bespoke-repository-intake - Map repository truth, scope, and risk before implementation starts.
+/skills/bespoke-motion-render-qa - Prove video output with a real render, metadata, and critical-frame inspection.
+/skills/bespoke-motion-template-authoring - Author deterministic video templates from explicit manifests and reusable inputs.
+/skills/bespoke-product-design - Create refined accessible product surfaces from real brand and behaviour constraints.
+/skills/bespoke-prompt-architect - Write bounded, verifiable agent missions for consequential software work.
+/skills/bespoke-secure-change - Handle auth, data, tenant, secret, and rollback-sensitive work with explicit boundaries.

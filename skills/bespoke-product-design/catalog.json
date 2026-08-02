@@ -1,0 +1,26 @@
+{
+  "title": "Bespoke product design",
+  "summary": "Create refined accessible product surfaces from real brand and behaviour constraints.",
+  "version": "0.1.1",
+  "status": "beta",
+  "category": "design",
+  "tags": ["accessibility", "responsive", "brand"],
+  "compatibility": ["Portable Agent Skills"],
+  "permissions": { "filesystem": "read-only", "externalWrites": "none" },
+  "networkAccess": {
+    "required": false,
+    "reason": "Reviews supplied product and repository evidence."
+  },
+  "securityReview": {
+    "status": "reviewed",
+    "evidence": "Prevents fabricated proof and unsafe public claims."
+  },
+  "updatedAt": "2026-08-02",
+  "files": [{ "path": "SKILL.md", "purpose": "Portable product-design instructions." }],
+  "installSource": "https://agent-skills.bespoketech.com.ng",
+  "featured": false,
+  "verification": {
+    "evidence": ["Structural validation and representative exercise record."],
+    "limitations": ["Cross-provider design evaluation evidence is still accumulating."]
+  }
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Bespoke Repository Intake"
+  short_description: "Repository truth before structural edits"
+  default_prompt: "Use $bespoke-repository-intake to inspect this repository, map risk, and report evidence before edits."

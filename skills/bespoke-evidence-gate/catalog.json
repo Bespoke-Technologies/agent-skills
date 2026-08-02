@@ -1,0 +1,26 @@
+{
+  "title": "Bespoke evidence gate",
+  "summary": "Map delivery claims to fresh, scoped proof before handoff.",
+  "version": "0.1.1",
+  "status": "stable",
+  "category": "quality",
+  "tags": ["evidence", "release", "handoff"],
+  "compatibility": ["Portable Agent Skills"],
+  "permissions": { "filesystem": "read-only", "externalWrites": "none" },
+  "networkAccess": {
+    "required": false,
+    "reason": "Evaluates available test and inspection evidence."
+  },
+  "securityReview": {
+    "status": "reviewed",
+    "evidence": "Prevents unsupported release and security claims."
+  },
+  "updatedAt": "2026-08-02",
+  "files": [{ "path": "SKILL.md", "purpose": "Portable evidence-gate instructions." }],
+  "installSource": "https://agent-skills.bespoketech.com.ng",
+  "featured": true,
+  "verification": {
+    "evidence": ["Structural validation and representative exercise record."],
+    "limitations": ["Cannot verify inaccessible providers or deployments."]
+  }
+}
