@@ -1,11 +1,24 @@
 import { ZipArchive } from "archiver";
 import { createWriteStream } from "node:fs";
-import { access, cp, mkdir, mkdtemp, rename, rm, writeFile } from "node:fs/promises";
+import { access, cp, mkdir, mkdtemp, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
 import * as yauzl from "yauzl";
+import {
+  buildDiscoveryDocument,
+  computeDiscoveryDigest,
+  DISCOVERY_INDEX_FILE,
+  WELL_KNOWN_DIRECTORIES,
+  type DiscoveryEntry,
+} from "./discovery.js";
 import { loadCatalog } from "./load.js";
 import type { Catalogue } from "./types.js";
+
+/**
+ * The only approved brand artwork. `bas-logo-concept.png` is the supplied
+ * logo; no substitute mark may be drawn to stand in for it.
+ */
+export const BRAND_ASSETS = ["BAS_LOGO_USAGE.md", "bas-logo-concept.png"] as const;
 
 type PublicCatalogue = Omit<Catalogue, "skills"> & {
   skills: Array<
@@ -28,19 +41,6 @@ async function pathExists(path: string): Promise<boolean> {
     () => true,
     () => false,
   );
-}
-
-function writeArchive(destination: string, skillRoot: string): Promise<void> {
-  return new Promise((resolveArchive, rejectArchive) => {
-    const output = createWriteStream(destination);
-    const archive = new ZipArchive({ zlib: { level: 9 } });
-    output.on("close", resolveArchive);
-    output.on("error", rejectArchive);
-    archive.on("error", rejectArchive);
-    archive.pipe(output);
-    archive.directory(skillRoot, false);
-    void archive.finalize();
-  });
 }
 
 const textFileExtension = /\.(?:cjs|css|html|js|json|md|mjs|ps1|py|sh|svg|ts|tsx|txt|ya?ml)$/i;
@@ -113,6 +113,19 @@ function readArchive(path: string): Promise<Map<string, Buffer>> {
   });
 }
 
+function writeArchive(destination: string, skillRoot: string): Promise<void> {
+  return new Promise((resolveArchive, rejectArchive) => {
+    const output = createWriteStream(destination);
+    const archive = new ZipArchive({ zlib: { level: 9 } });
+    output.on("close", resolveArchive);
+    output.on("error", rejectArchive);
+    archive.on("error", rejectArchive);
+    archive.pipe(output);
+    archive.directory(skillRoot, false);
+    void archive.finalize();
+  });
+}
+
 async function assertArchiveIsImmutable(existing: string, staged: string): Promise<boolean> {
   if (!(await pathExists(existing))) return false;
 
@@ -152,13 +165,7 @@ async function stageDistribution(
   if (await pathExists(existingDownloads)) {
     await cp(existingDownloads, join(publicRoot, "downloads"), { recursive: true });
   }
-  for (const asset of [
-    "BAS_LOGO_USAGE.md",
-    "bas-mark-dark.svg",
-    "bas-mark-light.svg",
-    "bas-wordmark-dark.svg",
-    "bas-wordmark-light.svg",
-  ]) {
+  for (const asset of BRAND_ASSETS) {
     await cp(join(root, "assets", "brand", asset), join(publicRoot, "brand", asset));
   }
   await writeFile(join(publicRoot, "catalog.json"), `${JSON.stringify(catalogue, null, 2)}\n`);
@@ -166,7 +173,7 @@ async function stageDistribution(
     join(publicRoot, "llms.txt"),
     [
       "# Bespoke Agent Skills",
-      "Reliable skills for serious AI work.",
+      "Evidence-backed agent workflows.",
       "",
       "/skills - searchable portable skill catalogue",
       "/workflow - delivery lifecycle",
@@ -175,25 +182,8 @@ async function stageDistribution(
       ...catalogue.skills.map((skill) => `/skills/${skill.slug} - ${skill.summary}`),
     ].join("\n") + "\n",
   );
-  const index = {
-    format: "open-agent-skills",
-    generatedAt: catalogue.generatedAt,
-    skills: catalogue.skills.map((skill) => ({
-      name: skill.slug,
-      version: skill.version,
-      url: `/.well-known/skills/${skill.slug}/SKILL.md`,
-      download: `/downloads/${skill.slug}/${skill.version}/${skill.slug}-${skill.version}.zip`,
-    })),
-  };
-  await mkdir(join(publicRoot, ".well-known", "skills"), { recursive: true });
-  await writeFile(
-    join(publicRoot, ".well-known", "skills", "index.json"),
-    `${JSON.stringify(index, null, 2)}\n`,
-  );
+  const discoveryEntries: DiscoveryEntry[] = [];
   for (const skill of catalogue.skills) {
-    const skillDir = join(publicRoot, ".well-known", "skills", skill.slug);
-    await mkdir(skillDir, { recursive: true });
-    await writeFile(join(skillDir, "SKILL.md"), skill.source.skillMarkdown);
     const archiveDir = join(publicRoot, "downloads", skill.slug, skill.version);
     await mkdir(archiveDir, { recursive: true });
     const archiveName = `${skill.slug}-${skill.version}.zip`;
@@ -201,11 +191,50 @@ async function stageDistribution(
     const generatedArchive = join(transactionRoot, "archives", skill.slug, archiveName);
     await mkdir(join(transactionRoot, "archives", skill.slug), { recursive: true });
     await writeArchive(generatedArchive, join(root, "skills", skill.slug));
+    const publishedArchive = join(
+      root,
+      "apps",
+      "site",
+      "public",
+      "downloads",
+      skill.slug,
+      skill.version,
+      archiveName,
+    );
     const archiveAlreadyPublished = await assertArchiveIsImmutable(
-      join(root, "apps", "site", "public", "downloads", skill.slug, skill.version, archiveName),
+      publishedArchive,
       generatedArchive,
     );
     if (!archiveAlreadyPublished) await cp(generatedArchive, stagedArchive);
+
+    // Digest the staged bytes rather than the freshly generated ones: an
+    // already-published archive is kept verbatim, and the CLI rejects any
+    // entry whose digest does not match what the origin actually serves.
+    discoveryEntries.push({
+      name: skill.slug,
+      description: skill.summary,
+      type: "archive",
+      url: `/downloads/${skill.slug}/${skill.version}/${archiveName}`,
+      digest: computeDiscoveryDigest(await readFile(stagedArchive)),
+      version: skill.version,
+    });
+  }
+
+  const discovery = buildDiscoveryDocument(catalogue.generatedAt, discoveryEntries);
+  for (const directory of WELL_KNOWN_DIRECTORIES) {
+    const discoveryRoot = join(publicRoot, ".well-known", directory);
+    await mkdir(discoveryRoot, { recursive: true });
+    await writeFile(
+      join(discoveryRoot, DISCOVERY_INDEX_FILE),
+      `${JSON.stringify(discovery, null, 2)}\n`,
+    );
+    // The CLI rewrites a bare `/.well-known/<dir>/<name>` source onto
+    // `<name>/SKILL.md`, so mirror the raw manifest under every directory.
+    for (const skill of catalogue.skills) {
+      const skillDir = join(discoveryRoot, skill.slug);
+      await mkdir(skillDir, { recursive: true });
+      await writeFile(join(skillDir, "SKILL.md"), skill.source.skillMarkdown);
+    }
   }
   return publicRoot;
 }
