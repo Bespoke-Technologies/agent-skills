@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CommandBuilder } from "@/components/command-builder";
+import { JsonLd } from "@/components/json-ld";
+import { pageMetadata, SITE_URL, siteUrl } from "@/lib/site";
 
 export function generateStaticParams() {
   return catalogue.skills.map((skill) => ({ slug: skill.slug }));
@@ -16,11 +18,12 @@ export async function generateMetadata({
   const { slug } = await params;
   const skill = catalogue.skills.find((candidate) => candidate.slug === slug);
   if (!skill) return {};
-  return {
+  return pageMetadata({
     title: skill.title,
     description: skill.summary,
-    alternates: { canonical: `/skills/${skill.slug}` },
-  };
+    path: `/skills/${skill.slug}`,
+    imagePath: `/skills/${skill.slug}/opengraph-image`,
+  });
 }
 
 export default async function SkillPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -36,6 +39,36 @@ export default async function SkillPage({ params }: { params: Promise<{ slug: st
 
   return (
     <section className="shell detail">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "CreativeWork",
+          "@id": `${siteUrl(`/skills/${skill.slug}`)}#skill`,
+          name: skill.title,
+          description: skill.summary,
+          version: skill.version,
+          dateModified: skill.updatedAt,
+          url: siteUrl(`/skills/${skill.slug}`),
+          isPartOf: { "@id": `${SITE_URL}/#website` },
+          publisher: { "@id": `${SITE_URL}/#organization` },
+        }}
+      />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Bespoke Agent Skills", item: SITE_URL },
+            { "@type": "ListItem", position: 2, name: "Skills", item: siteUrl("/skills") },
+            {
+              "@type": "ListItem",
+              position: 3,
+              name: skill.title,
+              item: siteUrl(`/skills/${skill.slug}`),
+            },
+          ],
+        }}
+      />
       <header className="detail-header">
         <div className="skill-meta">
           <span className={`badge ${skill.status}`}>{skill.status}</span>

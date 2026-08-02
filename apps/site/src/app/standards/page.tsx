@@ -1,3 +1,13 @@
+import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Agent Skills quality standard",
+  description:
+    "Understand the BAS standard for portable Agent Skills packages, visible permissions, evidence, accessibility, and secure publishing boundaries.",
+  path: "/standards",
+});
+
 export default function StandardsPage() {
   return (
     <section className="shell section page-intro">

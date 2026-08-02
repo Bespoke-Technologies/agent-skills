@@ -1,5 +1,14 @@
 import { buildSkillCommand } from "@bas/catalog/commands";
+import type { Metadata } from "next";
 import { CopyButton } from "@/components/copy-button";
+import { pageMetadata } from "@/lib/site";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Install & use Agent Skills",
+  description:
+    "Install, inspect, update, and contribute provider-neutral Agent Skills packages with the open Skills CLI.",
+  path: "/docs",
+});
 
 const commands = [
   { label: "Discover skills", command: buildSkillCommand({ action: "discover" }) },

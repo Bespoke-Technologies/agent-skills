@@ -1,3 +1,13 @@
+import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
+
+export const metadata: Metadata = pageMetadata({
+  title: "About the catalogue",
+  description:
+    "Bespoke Agent Skills is an open, provider-neutral catalogue of dependable AI-agent workflows maintained by Bespoke Technologies.",
+  path: "/about",
+});
+
 export default function AboutPage() {
   return (
     <section className="shell section page-intro">

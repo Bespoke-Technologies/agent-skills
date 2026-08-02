@@ -1,5 +1,14 @@
 import { catalogue } from "@bas/catalog/generated/catalog";
+import type { Metadata } from "next";
 import { WorkflowRail } from "@/components/workflow-rail";
+import { pageMetadata } from "@/lib/site";
+
+export const metadata: Metadata = pageMetadata({
+  title: "AI agent delivery workflow",
+  description:
+    "See how repository intake, planning, design, secure implementation, verification, and handoff form one accountable AI-agent delivery workflow.",
+  path: "/workflow",
+});
 
 export default function WorkflowPage() {
   return (
