@@ -2,6 +2,7 @@ import { catalogue } from "@bas/catalog/generated/catalog";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Breadcrumbs } from "@/components/breadcrumbs";
 import { CommandBuilder } from "@/components/command-builder";
 import { JsonLd } from "@/components/json-ld";
 import { pageMetadata, SITE_URL, siteUrl } from "@/lib/site";
@@ -68,6 +69,13 @@ export default async function SkillPage({ params }: { params: Promise<{ slug: st
             },
           ],
         }}
+      />
+      <Breadcrumbs
+        trail={[
+          { label: "Home", href: "/" },
+          { label: "Skills", href: "/skills" },
+          { label: skill.title },
+        ]}
       />
       <header className="detail-header">
         <div className="skill-meta">

@@ -20,7 +20,9 @@ export default function Home() {
       <section className="shell hero" aria-labelledby="hero-title">
         <div className="hero-copy">
           <p className="overline">Bespoke Agent Skills</p>
-          <h1 id="hero-title">Reliable skills for serious AI work.</h1>
+          <h1 id="hero-title">
+            Reliable Agentic Skills for Disciplined, Consistent, Production-grade Workflows.
+          </h1>
           <p className="hero-lede">
             Provider-neutral Agent Skills packages for repository-aware planning, design, secure
             implementation, review, and evidence-backed delivery.
