@@ -44,6 +44,9 @@ importers:
       '@types/react-dom':
         specifier: 19.2.4
         version: 19.2.4(@types/react@19.2.18)
+      '@types/yauzl':
+        specifier: 2.10.3
+        version: 2.10.3
       eslint:
         specifier: 9.39.5
         version: 9.39.5(jiti@2.7.0)
@@ -107,6 +110,9 @@ importers:
       archiver:
         specifier: 8.0.0
         version: 8.0.0
+      yauzl:
+        specifier: 2.10.0
+        version: 2.10.0
       zod:
         specifier: 4.4.3
         version: 4.4.3
@@ -5159,7 +5165,6 @@ snapshots:
   '@types/yauzl@2.10.3':
     dependencies:
       '@types/node': 26.1.2
-    optional: true
 
   '@typescript-eslint/eslint-plugin@8.65.0(@typescript-eslint/parser@8.65.0(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3)':
     dependencies:

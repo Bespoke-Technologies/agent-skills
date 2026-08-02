@@ -1,9 +1,9 @@
 import { ZipArchive } from "archiver";
-import { createHash } from "node:crypto";
 import { createWriteStream } from "node:fs";
-import { access, cp, mkdir, mkdtemp, readFile, rename, rm, writeFile } from "node:fs/promises";
+import { access, cp, mkdir, mkdtemp, rename, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
+import * as yauzl from "yauzl";
 import { loadCatalog } from "./load.js";
 import type { Catalogue } from "./types.js";
 
@@ -43,18 +43,102 @@ function writeArchive(destination: string, skillRoot: string): Promise<void> {
   });
 }
 
-async function digest(path: string): Promise<string> {
-  return createHash("sha256")
-    .update(await readFile(path))
-    .digest("hex");
+const textFileExtension = /\.(?:cjs|css|html|js|json|md|mjs|ps1|py|sh|svg|ts|tsx|txt|ya?ml)$/i;
+
+function normaliseArchiveContent(path: string, content: Buffer): Buffer {
+  if (!textFileExtension.test(path)) return content;
+  return Buffer.from(content.toString("utf8").replace(/\r\n?/g, "\n"), "utf8");
 }
 
-async function assertArchiveIsImmutable(existing: string, staged: string): Promise<void> {
-  if ((await pathExists(existing)) && (await digest(existing)) !== (await digest(staged))) {
+function readArchive(path: string): Promise<Map<string, Buffer>> {
+  return new Promise((resolveArchive, rejectArchive) => {
+    yauzl.open(path, { lazyEntries: true }, (openError, archive) => {
+      if (openError) {
+        rejectArchive(openError);
+        return;
+      }
+      if (!archive) {
+        rejectArchive(new Error(`${path}: could not open archive`));
+        return;
+      }
+
+      const files = new Map<string, Buffer>();
+      let settled = false;
+      const fail = (error: Error) => {
+        if (settled) return;
+        settled = true;
+        archive.close();
+        rejectArchive(error);
+      };
+
+      archive.once("error", fail);
+      archive.on("entry", (entry: yauzl.Entry) => {
+        if (entry.fileName.endsWith("/")) {
+          archive.readEntry();
+          return;
+        }
+        if (entry.fileName.startsWith("/") || entry.fileName.split("/").includes("..")) {
+          fail(new Error(`${path}: archive contains an unsafe entry path: ${entry.fileName}`));
+          return;
+        }
+        if (files.has(entry.fileName)) {
+          fail(new Error(`${path}: archive contains a duplicate entry: ${entry.fileName}`));
+          return;
+        }
+
+        archive.openReadStream(entry, (streamError, stream) => {
+          if (streamError) {
+            fail(streamError);
+            return;
+          }
+
+          const chunks: Buffer[] = [];
+          stream.on("data", (chunk: Buffer | string) => {
+            chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
+          });
+          stream.once("error", fail);
+          stream.once("end", () => {
+            files.set(entry.fileName, Buffer.concat(chunks));
+            archive.readEntry();
+          });
+        });
+      });
+      archive.once("end", () => {
+        if (settled) return;
+        settled = true;
+        resolveArchive(files);
+      });
+      archive.readEntry();
+    });
+  });
+}
+
+async function assertArchiveIsImmutable(existing: string, staged: string): Promise<boolean> {
+  if (!(await pathExists(existing))) return false;
+
+  const [publishedFiles, stagedFiles] = await Promise.all([
+    readArchive(existing),
+    readArchive(staged),
+  ]);
+  const filesMatch =
+    publishedFiles.size === stagedFiles.size &&
+    [...publishedFiles].every(([path, published]) => {
+      const stagedContent = stagedFiles.get(path);
+      return (
+        stagedContent !== undefined &&
+        normaliseArchiveContent(path, published).equals(
+          normaliseArchiveContent(path, stagedContent),
+        )
+      );
+    });
+
+  if (!filesMatch) {
     throw new Error(
       `${existing}: published archive differs from the staged package; increment the skill version instead of replacing it`,
     );
   }
+
+  return true;
 }
 
 async function stageDistribution(
@@ -114,11 +198,14 @@ async function stageDistribution(
     await mkdir(archiveDir, { recursive: true });
     const archiveName = `${skill.slug}-${skill.version}.zip`;
     const stagedArchive = join(archiveDir, archiveName);
-    await writeArchive(stagedArchive, join(root, "skills", skill.slug));
-    await assertArchiveIsImmutable(
+    const generatedArchive = join(transactionRoot, "archives", skill.slug, archiveName);
+    await mkdir(join(transactionRoot, "archives", skill.slug), { recursive: true });
+    await writeArchive(generatedArchive, join(root, "skills", skill.slug));
+    const archiveAlreadyPublished = await assertArchiveIsImmutable(
       join(root, "apps", "site", "public", "downloads", skill.slug, skill.version, archiveName),
-      stagedArchive,
+      generatedArchive,
     );
+    if (!archiveAlreadyPublished) await cp(generatedArchive, stagedArchive);
   }
   return publicRoot;
 }
