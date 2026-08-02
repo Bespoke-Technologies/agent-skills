@@ -1,5 +1,5 @@
 # Bespoke Agent Skills
-Reliable skills for serious AI work.
+Evidence-backed agent workflows.
 
 /skills - searchable portable skill catalogue
 /workflow - delivery lifecycle

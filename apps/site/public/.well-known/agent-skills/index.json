@@ -1,0 +1,70 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "generatedAt": "2026-08-02T15:26:49.114Z",
+  "skills": [
+    {
+      "name": "bespoke-evidence-gate",
+      "description": "Map delivery claims to fresh, scoped proof before handoff.",
+      "type": "archive",
+      "url": "/downloads/bespoke-evidence-gate/0.1.1/bespoke-evidence-gate-0.1.1.zip",
+      "digest": "sha256:4cc63358738f8755931bfa23819bc4123fc43cc5cc0b444aa559f56b145464dd",
+      "version": "0.1.1"
+    },
+    {
+      "name": "bespoke-quality-workflow",
+      "description": "Take production software from repository truth to evidence-backed handoff.",
+      "type": "archive",
+      "url": "/downloads/bespoke-quality-workflow/0.1.1/bespoke-quality-workflow-0.1.1.zip",
+      "digest": "sha256:29e215ce316d093a18c3d4f9dc2da17493184772f1d46f021e826a72985563f8",
+      "version": "0.1.1"
+    },
+    {
+      "name": "bespoke-repository-intake",
+      "description": "Map repository truth, scope, and risk before implementation starts.",
+      "type": "archive",
+      "url": "/downloads/bespoke-repository-intake/0.1.1/bespoke-repository-intake-0.1.1.zip",
+      "digest": "sha256:7b9e485fc9031ea6156fd15e24a7d8951f3109ac6fc8192b7c46caf19c0752a2",
+      "version": "0.1.1"
+    },
+    {
+      "name": "bespoke-motion-render-qa",
+      "description": "Prove video output with a real render, metadata, and critical-frame inspection.",
+      "type": "archive",
+      "url": "/downloads/bespoke-motion-render-qa/0.1.1/bespoke-motion-render-qa-0.1.1.zip",
+      "digest": "sha256:b18d92c77ab7b44befcbdb535fcfb25e4f91b7343b606a4c70bbac5bbcf2ebef",
+      "version": "0.1.1"
+    },
+    {
+      "name": "bespoke-motion-template-authoring",
+      "description": "Author deterministic video templates from explicit manifests and reusable inputs.",
+      "type": "archive",
+      "url": "/downloads/bespoke-motion-template-authoring/0.1.1/bespoke-motion-template-authoring-0.1.1.zip",
+      "digest": "sha256:f685d9dfa0f9b1f7b0d735f58dcdcae286bbacaa1929677f476a4f523bb75853",
+      "version": "0.1.1"
+    },
+    {
+      "name": "bespoke-product-design",
+      "description": "Create refined accessible product surfaces from real brand and behaviour constraints.",
+      "type": "archive",
+      "url": "/downloads/bespoke-product-design/0.1.1/bespoke-product-design-0.1.1.zip",
+      "digest": "sha256:0f0f23316ecaeddf7b086ef12c3079b0bbbc2f897a62a6cfdae56e95776962db",
+      "version": "0.1.1"
+    },
+    {
+      "name": "bespoke-prompt-architect",
+      "description": "Write bounded, verifiable agent missions for consequential software work.",
+      "type": "archive",
+      "url": "/downloads/bespoke-prompt-architect/0.1.1/bespoke-prompt-architect-0.1.1.zip",
+      "digest": "sha256:d069c462c03cbb8feed19b992157d3ca0a751e8a4fb0f48b770541e3c8e09f24",
+      "version": "0.1.1"
+    },
+    {
+      "name": "bespoke-secure-change",
+      "description": "Handle auth, data, tenant, secret, and rollback-sensitive work with explicit boundaries.",
+      "type": "archive",
+      "url": "/downloads/bespoke-secure-change/0.1.1/bespoke-secure-change-0.1.1.zip",
+      "digest": "sha256:187fa5556404b6c5f3b5ec253d1099ace3bb0cafc6cd91add27f591bdd6d9279",
+      "version": "0.1.1"
+    }
+  ]
+}
