@@ -5,7 +5,7 @@ const siteUrl = "https://agent-skills.bespoketech.com.ng";
 const publicPages = [
   {
     path: "/",
-    title: "Bespoke Agent Skills | Reliable skills for serious AI work",
+    title: "Bespoke Agent Skills | Evidence-Backed Agent Workflows",
     description:
       "Provider-neutral Agent Skills packages for planning, designing, building, reviewing, and verifying production software.",
   },

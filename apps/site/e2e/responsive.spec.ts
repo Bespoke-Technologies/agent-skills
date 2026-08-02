@@ -23,7 +23,9 @@ test("homepage preserves the approved section order", async ({ page }) => {
   await page.goto("/");
   const sections = await page.locator("main > section").allTextContents();
   expect(sections).toHaveLength(7);
-  expect(sections[0]).toContain("Reliable skills for serious AI work.");
+  expect(sections[0]).toContain(
+    "Reliable Agentic Skills for Disciplined, Consistent, Production-grade Workflows.",
+  );
   expect(sections[1]).toContain("Open Agent Skills format");
   expect(sections[2]).toContain("Featured skills");
   expect(sections[3]).toContain("One delivery lifecycle");
