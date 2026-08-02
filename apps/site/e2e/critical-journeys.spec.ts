@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { createHash } from "node:crypto";
 
 test("first visit is light and an explicit dark choice persists", async ({ page }) => {
   await page.goto("/");
@@ -87,17 +88,42 @@ test("stable skill exposes source, version, permissions, evidence, and command",
   await expect(page.getByLabel("Generated command")).toBeVisible();
 });
 
-test("well-known entries match every public skill page and portable file", async ({ request }) => {
-  const catalogue = await (await request.get("/catalog.json")).json();
-  const index = await (await request.get("/.well-known/skills/index.json")).json();
-  expect(index.skills).toHaveLength(catalogue.skills.length);
+const DISCOVERY_SCHEMA_V2 = "https://schemas.agentskills.io/discovery/0.2.0/schema.json";
 
-  for (const skill of catalogue.skills) {
-    const entry = index.skills.find((candidate: { name: string }) => candidate.name === skill.slug);
-    expect(entry).toBeTruthy();
-    expect((await request.get(`/skills/${skill.slug}`)).ok()).toBe(true);
-    const source = await request.get(entry.url);
-    expect(source.ok()).toBe(true);
-    expect(await source.text()).toContain(`name: ${skill.slug}`);
-  }
-});
+// The CLI probes agent-skills first and falls back to skills; both must resolve.
+for (const directory of ["agent-skills", "skills"]) {
+  test(`/.well-known/${directory} serves an installable discovery index`, async ({ request }) => {
+    const catalogue = await (await request.get("/catalog.json")).json();
+    const response = await request.get(`/.well-known/${directory}/index.json`);
+    expect(response.ok()).toBe(true);
+    const index = await response.json();
+
+    // Without this exact value the CLI reads the document as the legacy format
+    // and rejects every entry, reporting "No well-known skills found".
+    expect(index.$schema).toBe(DISCOVERY_SCHEMA_V2);
+    expect(index.skills).toHaveLength(catalogue.skills.length);
+
+    for (const skill of catalogue.skills) {
+      const entry = index.skills.find(
+        (candidate: { name: string }) => candidate.name === skill.slug,
+      );
+      expect(entry, `${skill.slug} must be published`).toBeTruthy();
+      expect(entry.description).toBeTruthy();
+      expect(entry.type).toBe("archive");
+      expect(entry.digest).toMatch(/^sha256:[a-f0-9]{64}$/);
+      expect((await request.get(`/skills/${skill.slug}`)).ok()).toBe(true);
+
+      const artifact = await request.get(entry.url);
+      expect(artifact.ok(), `${entry.url} must resolve`).toBe(true);
+      const bytes = await artifact.body();
+      const digest = `sha256:${createHash("sha256").update(bytes).digest("hex")}`;
+      // A stale digest makes the CLI discard the skill without an error.
+      expect(digest, `${skill.slug} digest must match served bytes`).toBe(entry.digest);
+
+      // The CLI rewrites a bare `/.well-known/<dir>/<name>` source onto SKILL.md.
+      const manifest = await request.get(`/.well-known/${directory}/${skill.slug}/SKILL.md`);
+      expect(manifest.ok()).toBe(true);
+      expect(await manifest.text()).toContain(`name: ${skill.slug}`);
+    }
+  });
+}

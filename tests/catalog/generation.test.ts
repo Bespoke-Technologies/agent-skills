@@ -2,7 +2,7 @@ import { mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { expect, test } from "vitest";
-import { generateCatalogue } from "../../packages/catalog/src/generate.js";
+import { BRAND_ASSETS, generateCatalogue } from "../../packages/catalog/src/generate.js";
 
 test("a distribution failure leaves the previously published catalogue untouched", async () => {
   const root = await mkdtemp(join(tmpdir(), "bas-generation-atomic-"));
@@ -57,13 +57,7 @@ test("equivalent CRLF package files preserve an existing immutable archive", asy
     await mkdir(skillRoot, { recursive: true });
     await mkdir(join(root, "assets", "brand"), { recursive: true });
     await mkdir(join(root, "apps", "site"), { recursive: true });
-    for (const asset of [
-      "BAS_LOGO_USAGE.md",
-      "bas-mark-dark.svg",
-      "bas-mark-light.svg",
-      "bas-wordmark-dark.svg",
-      "bas-wordmark-light.svg",
-    ]) {
+    for (const asset of BRAND_ASSETS) {
       await writeFile(join(root, "assets", "brand", asset), "brand asset\n");
     }
     await writeFile(
