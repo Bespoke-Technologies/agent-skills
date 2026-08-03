@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 const widths = [320, 375, 768, 1024, 1440];
-const routes = ["/", "/skills", "/skills/bespoke-quality-workflow"];
+const routes = ["/", "/skills", "/skills/bespoke-quality-workflow", "/contribute"];
 
 for (const width of widths) {
   test(`${width}px layouts do not create horizontal page overflow`, async ({ page }) => {

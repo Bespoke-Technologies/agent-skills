@@ -8,20 +8,19 @@ import { extname, join, normalize, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 import { buildSkillCommand } from "../packages/catalog/src/commands.js";
+import { loadCatalog } from "../packages/catalog/src/load.js";
 
 const execFileAsync = promisify(execFile);
 
 const root = resolve(fileURLToPath(new URL("..", import.meta.url)));
-const expectedSkills = [
-  "bespoke-evidence-gate",
-  "bespoke-motion-render-qa",
-  "bespoke-motion-template-authoring",
-  "bespoke-product-design",
-  "bespoke-prompt-architect",
-  "bespoke-quality-workflow",
-  "bespoke-repository-intake",
-  "bespoke-secure-change",
-] as const;
+/**
+ * Derived from the validated catalogue, never hand-listed: a fixed list silently
+ * stops covering any newly published skill, which is the same blind spot that
+ * let a malformed discovery index ship with every gate green.
+ */
+const expectedSkills = (await loadCatalog(join(root, "skills"))).skills
+  .map((skill) => skill.slug)
+  .sort();
 
 function shellArgs(command: string): [string, string[]] {
   return process.platform === "win32"

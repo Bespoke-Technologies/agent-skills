@@ -6,7 +6,7 @@ import { expect, test } from "@playwright/test";
 // it does not weaken the zero-violation assertion.
 test.setTimeout(60_000);
 
-const routes = ["/", "/skills", "/skills/bespoke-quality-workflow", "/docs"];
+const routes = ["/", "/skills", "/skills/bespoke-quality-workflow", "/docs", "/contribute"];
 
 for (const theme of ["light", "dark"] as const) {
   for (const route of routes) {

@@ -1,3 +1,4 @@
+import { catalogue } from "@bas/catalog/generated/catalog";
 import { expect, test } from "@playwright/test";
 
 const siteUrl = "https://agent-skills.bespoketech.com.ng";
@@ -32,6 +33,12 @@ const publicPages = [
     title: "Install & use Agent Skills | Bespoke Agent Skills",
     description:
       "Install, inspect, update, and contribute provider-neutral Agent Skills packages with the open Skills CLI.",
+  },
+  {
+    path: "/contribute",
+    title: "Contribute a skill | Bespoke Agent Skills",
+    description:
+      "Publishing rules, package layout, and the review gates every contributed Agent Skills package must pass before it reaches the catalogue.",
   },
   {
     path: "/about",
@@ -85,7 +92,7 @@ test("the skills explorer and skill detail pages expose catalogue-backed structu
     .map((value) => JSON.parse(value))
     .find((value) => value["@type"] === "CollectionPage");
   expect(collection.mainEntity["@type"]).toBe("ItemList");
-  expect(collection.mainEntity.numberOfItems).toBe(8);
+  expect(collection.mainEntity.numberOfItems).toBe(catalogue.skills.length);
   expect(collection.mainEntity.itemListElement[0].item.url).toMatch(
     /^https:\/\/agent-skills\.bespoketech\.com\.ng\/skills\//,
   );

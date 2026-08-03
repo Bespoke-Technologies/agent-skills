@@ -1,3 +1,4 @@
+import { catalogue } from "@bas/catalog/generated/catalog";
 import { expect, test } from "@playwright/test";
 
 test("catalogue filters are restored from and written to the URL", async ({ page }) => {
@@ -24,5 +25,6 @@ test("empty catalogue state explains the result and resets", async ({ page }) =>
 
   await expect(page.getByRole("heading", { name: "No skills match these filters." })).toBeVisible();
   await page.getByRole("button", { name: "Reset filters" }).click();
-  await expect(page.getByRole("status")).toContainText("8 skills visible");
+  // Derived from the catalogue so publishing a skill does not fail this test.
+  await expect(page.getByRole("status")).toContainText(`${catalogue.skills.length} skills visible`);
 });
