@@ -5,6 +5,7 @@ Evidence-backed agent workflows.
 /workflow - delivery lifecycle
 /standards - publishing standard
 /docs - installation and contribution guidance
+/skills/bespoke-apple-hig-design - Build and audit web interfaces on Apple HIG spacing, type, materials, and measured contrast.
 /skills/bespoke-evidence-gate - Map delivery claims to fresh, scoped proof before handoff.
 /skills/bespoke-quality-workflow - Take production software from repository truth to evidence-backed handoff.
 /skills/bespoke-repository-intake - Map repository truth, scope, and risk before implementation starts.

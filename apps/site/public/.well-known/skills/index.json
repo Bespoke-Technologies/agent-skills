@@ -1,7 +1,15 @@
 {
   "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
-  "generatedAt": "2026-08-02T15:26:49.114Z",
+  "generatedAt": "2026-08-03T16:15:50.350Z",
   "skills": [
+    {
+      "name": "bespoke-apple-hig-design",
+      "description": "Build and audit web interfaces on Apple HIG spacing, type, materials, and measured contrast.",
+      "type": "archive",
+      "url": "/downloads/bespoke-apple-hig-design/0.1.0/bespoke-apple-hig-design-0.1.0.zip",
+      "digest": "sha256:94e894b3a3133411a645896370f01ca4afa2acadabde2860ab934ace333c8bfa",
+      "version": "0.1.0"
+    },
     {
       "name": "bespoke-evidence-gate",
       "description": "Map delivery claims to fresh, scoped proof before handoff.",
