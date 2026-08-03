@@ -91,6 +91,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <nav aria-label="Footer navigation">
               <Link href="/docs">Documentation</Link>
               <Link href="/standards">Standards</Link>
+              <Link href="/contribute">Contribute</Link>
               <a href="https://github.com/Bespoke-Technologies/agent-skills">GitHub</a>
               <a href="https://github.com/Bespoke-Technologies/agent-skills/blob/main/LICENSE">
                 MIT licence

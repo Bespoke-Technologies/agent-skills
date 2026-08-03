@@ -1,6 +1,8 @@
 import { buildSkillCommand } from "@bas/catalog/commands";
 import { catalogue } from "@bas/catalog/generated/catalog";
 import type { Metadata } from "next";
+import Link from "next/link";
+import { Breadcrumbs } from "@/components/breadcrumbs";
 import { CopyButton } from "@/components/copy-button";
 import { pageMetadata } from "@/lib/site";
 
@@ -135,6 +137,7 @@ export default function DocsPage() {
 
   return (
     <section className="shell section page-intro docs-page">
+      <Breadcrumbs trail={[{ label: "Home", href: "/" }, { label: "Docs" }]} />
       <p className="overline">Documentation</p>
       <h1>Install, inspect, and contribute.</h1>
       <p className="section-lede muted">
@@ -257,9 +260,13 @@ export default function DocsPage() {
           declare its public catalogue metadata, and run every repository validator. A valid skill
           appears on the site without editing a website component.
         </p>
-        <a href="https://github.com/Bespoke-Technologies/agent-skills/blob/main/CONTRIBUTING.md">
-          Read the repository contribution guide
-        </a>
+        <p>
+          <Link href="/contribute">Read the full contribution rules</Link>, or go straight to the{" "}
+          <a href="https://github.com/Bespoke-Technologies/agent-skills/blob/main/CONTRIBUTING.md">
+            repository contribution guide
+          </a>
+          .
+        </p>
       </section>
     </section>
   );

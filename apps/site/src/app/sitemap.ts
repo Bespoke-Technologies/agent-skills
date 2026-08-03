@@ -13,7 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.9,
     },
-    ...["/workflow", "/standards", "/docs", "/about"].map((path) => ({
+    ...["/workflow", "/standards", "/docs", "/contribute", "/about"].map((path) => ({
       url: siteUrl(path),
       lastModified: releaseDate,
       changeFrequency: "monthly" as const,
