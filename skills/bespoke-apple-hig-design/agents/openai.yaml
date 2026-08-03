@@ -1,0 +1,4 @@
+interface:
+  display_name: "Bespoke Apple HIG Design"
+  short_description: "Apple HIG web design and accessibility audit"
+  default_prompt: "Use $bespoke-apple-hig-design to build or audit this interface against Apple HIG spacing, typography, materials, and measured contrast."

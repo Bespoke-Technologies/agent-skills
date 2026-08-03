@@ -1,0 +1,196 @@
+/*
+ * Bespoke Apple HIG design tokens.
+ *
+ * Contrast note, measured against the token values below with sRGB relative
+ * luminance. These are facts about the palette, not aspirations:
+ *
+ *   --label-secondary on --system-bg-primary   ~3.44:1  large text / UI only
+ *   --label-tertiary  on --system-bg-primary   ~1.72:1  decorative only
+ *   --system-blue     on --system-bg-primary   ~4.02:1  large text / UI only
+ *   --label-primary   on --system-bg-primary   21:1     body text
+ *
+ * Only --label-primary clears 4.5:1 for body copy. Re-measure any pairing you
+ * introduce; do not assume an Apple system colour is accessible in your context.
+ */
+
+:root {
+  /* 1. TYPOGRAPHY (SF Pro stack) */
+  --font-system:
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial,
+    sans-serif;
+  --font-system-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+  /*
+   * The `font` shorthand resets font-variant, font-stretch, and line-height, so
+   * apply these to a leaf element rather than a container that has other type set.
+   */
+  --text-large-title: 800 34px/41px var(--font-system);
+  --text-title-1: 700 28px/34px var(--font-system);
+  --text-title-2: 600 22px/28px var(--font-system);
+  --text-title-3: 600 20px/25px var(--font-system);
+  --text-headline: 600 17px/22px var(--font-system);
+  --text-body: 400 17px/22px var(--font-system);
+  --text-callout: 400 16px/21px var(--font-system);
+  --text-subhead: 400 15px/20px var(--font-system);
+  --text-footnote: 400 13px/18px var(--font-system);
+  --text-caption: 400 12px/16px var(--font-system);
+
+  /* 2. SPATIAL GRID (8pt system) */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 40px;
+  --space-6: 48px;
+  --space-7: 64px;
+
+  /* Minimum hit area for a standalone control. Inline text links are exempt. */
+  --touch-target-min: 44px;
+
+  /* 3. RADII (continuous-curve approximation) */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* 4. MOTION (spring curves) */
+  --motion-spring-snappy: 0.4s cubic-bezier(0.15, 0.85, 0.3, 1);
+  --motion-spring-smooth: 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+  --motion-fade: 0.2s ease-in-out;
+
+  /* 5. LIGHT SCHEME */
+  color-scheme: light;
+  --system-blue: #007aff;
+  --system-green: #34c759;
+  --system-red: #ff3b30;
+
+  --system-bg-primary: #ffffff;
+  --system-bg-secondary: #f2f2f7;
+  --system-bg-tertiary: #e5e5ea;
+
+  --label-primary: #000000;
+  --label-secondary: rgba(60, 60, 67, 0.6);
+  --label-tertiary: rgba(60, 60, 67, 0.3);
+
+  --material-chrome: rgba(255, 255, 255, 0.75);
+  --material-chrome-opaque: #ffffff;
+  --material-blur: blur(20px) saturate(180%);
+
+  --shadow-elevation-1: 0 1px 3px rgba(0, 0, 0, 0.1);
+  --shadow-elevation-2: 0 4px 14px rgba(0, 0, 0, 0.08);
+  --shadow-elevation-3: 0 12px 32px rgba(0, 0, 0, 0.12);
+}
+
+/*
+ * 6. DARK SCHEME
+ *
+ * Declared twice on purpose: the media query serves visitors with no stored
+ * preference, and the attribute selector lets an explicit in-product theme
+ * choice win over the system scheme. Drop the attribute block only if the
+ * project has no theme toggle.
+ */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --system-blue: #0a84ff;
+    --system-green: #30d158;
+    --system-red: #ff453a;
+
+    --system-bg-primary: #000000;
+    --system-bg-secondary: #1c1c1e;
+    --system-bg-tertiary: #2c2c2e;
+
+    --label-primary: #ffffff;
+    --label-secondary: rgba(235, 235, 245, 0.6);
+    --label-tertiary: rgba(235, 235, 245, 0.3);
+
+    --material-chrome: rgba(28, 28, 30, 0.75);
+    --material-chrome-opaque: #1c1c1e;
+
+    --shadow-elevation-1: 0 1px 3px rgba(0, 0, 0, 0.5);
+    --shadow-elevation-2: 0 4px 14px rgba(0, 0, 0, 0.4);
+    --shadow-elevation-3: 0 12px 32px rgba(0, 0, 0, 0.5);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --system-blue: #0a84ff;
+  --system-green: #30d158;
+  --system-red: #ff453a;
+
+  --system-bg-primary: #000000;
+  --system-bg-secondary: #1c1c1e;
+  --system-bg-tertiary: #2c2c2e;
+
+  --label-primary: #ffffff;
+  --label-secondary: rgba(235, 235, 245, 0.6);
+  --label-tertiary: rgba(235, 235, 245, 0.3);
+
+  --material-chrome: rgba(28, 28, 30, 0.75);
+  --material-chrome-opaque: #1c1c1e;
+
+  --shadow-elevation-1: 0 1px 3px rgba(0, 0, 0, 0.5);
+  --shadow-elevation-2: 0 4px 14px rgba(0, 0, 0, 0.4);
+  --shadow-elevation-3: 0 12px 32px rgba(0, 0, 0, 0.5);
+}
+
+/*
+ * 7. OPTIONAL BASE LAYER
+ *
+ * Omit this block when the host project already owns body styling. It is here
+ * for a greenfield surface, not to be injected over an existing design system.
+ */
+body {
+  margin: 0;
+  background-color: var(--system-bg-primary);
+  color: var(--label-primary);
+  font: var(--text-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 8. FOCUS */
+:focus-visible {
+  outline: 2px solid var(--system-blue);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/*
+ * 9. TRANSLUCENT CHROME
+ *
+ * backdrop-filter is unsupported or disabled in some engines and by some
+ * accessibility settings. The opaque value is the default; translucency is the
+ * progressive enhancement, never the other way round.
+ */
+.hig-chrome {
+  background-color: var(--material-chrome-opaque);
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .hig-chrome {
+    background-color: var(--material-chrome);
+    -webkit-backdrop-filter: var(--material-blur);
+    backdrop-filter: var(--material-blur);
+  }
+}
+
+/* 10. REDUCED MOTION */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-spring-snappy: 0.01ms linear;
+    --motion-spring-smooth: 0.01ms linear;
+    --motion-fade: 0.01ms linear;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "title": "Bespoke Apple HIG design",
+  "summary": "Build and audit web interfaces on Apple HIG spacing, type, materials, and measured contrast.",
+  "version": "0.1.0",
+  "status": "stable",
+  "category": "design",
+  "tags": ["accessibility", "design-system", "responsive", "tokens"],
+  "compatibility": ["Portable Agent Skills"],
+  "permissions": { "filesystem": "read-only", "externalWrites": "none" },
+  "networkAccess": {
+    "required": false,
+    "reason": "Reads supplied interface source and rendered pages already under test."
+  },
+  "securityReview": {
+    "status": "reviewed",
+    "evidence": "Read-only guidance; forbids overwriting an existing token layer without authority."
+  },
+  "updatedAt": "2026-08-03",
+  "files": [
+    { "path": "SKILL.md", "purpose": "Portable Apple HIG design instructions." },
+    {
+      "path": "reference/tokens.css",
+      "purpose": "HIG design tokens with measured contrast notes."
+    },
+    {
+      "path": "reference/verify-hig.mjs",
+      "purpose": "Playwright evidence gate for the HIG contract."
+    }
+  ],
+  "installSource": "https://agent-skills.bespoketech.com.ng",
+  "featured": true,
+  "verification": {
+    "evidence": [
+      "Token contrast ratios computed from sRGB relative luminance and recorded in tokens.css.",
+      "Evidence gate exercised against a rendered page; catches undersized controls, off-grid spacing, and sub-threshold contrast."
+    ],
+    "limitations": [
+      "Applies HIG principles to the web. It is not an Apple product and carries no Apple review.",
+      "The gate measures computed styles only; it cannot judge visual hierarchy, copy, or brand fit.",
+      "Contrast sampling walks ancestor backgrounds and cannot resolve text over images or gradients."
+    ]
+  }
+}
