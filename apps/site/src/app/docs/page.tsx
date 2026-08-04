@@ -19,6 +19,10 @@ const installMethods = [
     title: "From this domain",
     body: "Resolves the published discovery index and installs verified archives. Use this unless you need an unreleased change.",
     commands: [
+      {
+        label: "Browse and pick (recommended)",
+        command: buildSkillCommand({ action: "browse" }),
+      },
       { label: "List everything available", command: buildSkillCommand({ action: "discover" }) },
       {
         label: "Install one skill into this project",
@@ -101,6 +105,18 @@ const troubleshooting = [
     cause:
       "A per-skill URL still resolves the full index. Selection is done with a flag, not with the URL path.",
     fix: "Pass --skill <name> to choose one skill, or --skill '*' to take all of them.",
+  },
+  {
+    symptom: "Failed to install: Eve / PromptScript does not support global skill installation",
+    cause:
+      "Not a failure of the skill or this catalogue. Eve and PromptScript are the only 2 of the CLI's 57 known agents with no user-level skills directory — they are project-scoped by design — so combining --global with them is a request that cannot be satisfied. The skill still installed everywhere else; check the 'Installed' summary above the error.",
+    fix: "Ignore it, or avoid targeting them: pass --agent with the agents you actually use instead of --agent '*'. Installing at project scope instead of --global also avoids it entirely.",
+  },
+  {
+    symptom: "An --agent style flag seems to be ignored",
+    cause:
+      "The only agent flag is --agent (-a). An unrecognised flag such as --claude is silently discarded, and the CLI then falls back to installing into every detected agent.",
+    fix: "Use --agent <name>, for example --agent claude-code, or --agent '*' when you genuinely want all of them.",
   },
 ];
 
