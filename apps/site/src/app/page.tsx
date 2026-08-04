@@ -5,12 +5,7 @@ import { CatalogueExplorer } from "@/components/catalogue-explorer";
 import { CopyButton } from "@/components/copy-button";
 import { WorkflowRail } from "@/components/workflow-rail";
 
-const canonicalInstall = buildSkillCommand({
-  action: "install",
-  skill: "bespoke-quality-workflow",
-  scope: "global",
-  agent: "*",
-});
+const canonicalInstall = buildSkillCommand({ action: "browse" });
 
 export default function Home() {
   const featured = catalogue.skills.filter((skill) => skill.featured);
@@ -41,12 +36,14 @@ export default function Home() {
         </div>
         <div className="hero-command">
           <div className="signal-rail" aria-hidden="true" />
-          <p className="overline">Canonical install</p>
+          <p className="overline">Start here</p>
           <code className="command" tabIndex={0}>
             {canonicalInstall}
           </code>
           <CopyButton value={canonicalInstall} />
-          <p className="muted">Open Agent Skills format · current Skills CLI</p>
+          <p className="muted">
+            Lists all {catalogue.skills.length} skills and lets you pick. No flags to remember.
+          </p>
           <p className="workflow-mini" aria-label="Plan, then build, then verify">
             Plan <span aria-hidden="true">→</span> Build <span aria-hidden="true">→</span> Verify
           </p>
