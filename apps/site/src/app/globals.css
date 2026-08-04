@@ -112,7 +112,10 @@ pre {
 }
 
 .shell {
-  width: min(1180px, calc(100% - 40px));
+  /* 24px gutters (8pt grid). The focus ring extends 6px outside a control,
+     so the gutter has to clear it or a focused full-width field reads as
+     touching the viewport edge. */
+  width: min(1180px, calc(100% - 48px));
   margin-inline: auto;
 }
 
@@ -153,6 +156,17 @@ pre {
   border-bottom: 1px solid var(--border);
   background: color-mix(in srgb, var(--canvas) 88%, transparent);
   backdrop-filter: saturate(180%) blur(12px);
+}
+
+/*
+ * Translucent chrome only works where it can blur what passes beneath it.
+ * Without backdrop-filter the 88% fill lets content show straight through
+ * the header, so fall back to an opaque surface.
+ */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .header {
+    background: var(--canvas);
+  }
 }
 
 .header-row {
@@ -233,8 +247,19 @@ pre {
 }
 
 .header-search {
-  gap: 6px;
+  gap: 8px;
   padding-inline: 8px;
+  /* The label is hidden at compact widths, which otherwise left a 16px
+     wide target around the glyph alone. */
+  min-width: 44px;
+  justify-content: center;
+}
+
+.desktop-nav a {
+  /* 36px wide at "Skills"/"Docs" before this. Height was already 44px. */
+  padding-inline: 8px;
+  min-width: 44px;
+  justify-content: center;
 }
 
 /* Standing invitation to the source, not a link buried in the nav run. */
@@ -690,10 +715,31 @@ pre {
   margin-top: auto;
 }
 
+/* Standalone list navigation, so it takes the full 44px hit area. */
+.workflow-result ul a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* Card title is a second route to the detail page beside the Inspect
+   button, so it needs a real hit area rather than a 25px text line. */
+.skill h3 a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+}
+
+.skill h3 a:hover {
+  text-decoration: underline;
+}
+
 .filters {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  /* 8pt step; was 10px. */
+  gap: 8px;
   margin-block: 24px 16px;
 }
 
@@ -715,7 +761,7 @@ pre {
 
 .filter-selects {
   display: flex;
-  gap: 10px;
+  gap: 8px;
 }
 
 .filters input,
@@ -1166,9 +1212,16 @@ pre {
 }
 
 .source-preview {
-  max-height: 720px;
+  /* Never taller than 60% of the viewport, so page surface always remains
+     beside it to scroll from. At 720px flat this box covered 85% of a
+     390x844 phone, so almost every touch landed inside it. */
+  max-height: min(720px, 60svh);
   overflow: auto;
-  overscroll-behavior: contain;
+  /* Deliberately NOT `contain`. This is inline content, not a modal: once
+     the box hits its scroll end the gesture must chain to the page. With
+     `contain` the scroll was swallowed and the reader could not get out. */
+  overscroll-behavior: auto;
+  -webkit-overflow-scrolling: touch;
   border: 1px solid var(--border);
   border-radius: 12px;
   background: var(--surface);
@@ -1178,6 +1231,13 @@ pre {
   line-height: 1.65;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+
+/* svh is not universal; keep a bounded height on engines without it. */
+@supports not (height: 1svh) {
+  .source-preview {
+    max-height: 60vh;
+  }
 }
 
 .contribute-links {
@@ -1215,8 +1275,19 @@ pre {
 .footer nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px 20px;
+  gap: 8px 24px;
   align-content: flex-start;
+}
+
+/*
+ * Footer and nav links are standalone controls, not links inside running
+ * text, so they carry a full 44px hit area. Growing the tap area rather
+ * than the type keeps the footer visually unchanged.
+ */
+.footer nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 @media (max-width: 960px) {
@@ -1317,7 +1388,9 @@ pre {
 
 @media (max-width: 600px) {
   .shell {
-    width: min(100% - 24px, 1180px);
+    /* 16px gutters: the compact-width step on the 8pt scale. The previous
+       12px left only 6px beside a focused field's ring. */
+    width: min(100% - 32px, 1180px);
   }
 
   .header-row {
@@ -1349,20 +1422,13 @@ pre {
     clip: rect(0, 0, 0, 0);
   }
 
-  /* Keep the mark visible and the control reachable; the label stays in the
-     accessibility tree so the link is still announced as "GitHub". */
+  /*
+   * Four 44px controls plus the brand exceed a 320px viewport. GitHub yields
+   * here because the mobile drawer already carries it, whereas search, theme,
+   * and the menu toggle have no other home. It returns above 600px.
+   */
   .github-button {
-    min-width: 44px;
-    justify-content: center;
-    padding-inline: 8px;
-  }
-
-  .github-button span {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
+    display: none;
   }
 
   .hero {
