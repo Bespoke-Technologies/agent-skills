@@ -30,7 +30,15 @@ const installMethods = [
           action: "install",
           skill: "bespoke-quality-workflow",
           scope: "project",
-          agent: "*",
+        }),
+      },
+      {
+        label: "Install one skill for a portable agent only",
+        command: buildSkillCommand({
+          action: "install",
+          skill: "bespoke-quality-workflow",
+          scope: "project",
+          agent: "universal",
         }),
       },
       {
@@ -39,12 +47,15 @@ const installMethods = [
           action: "install",
           skill: "bespoke-evidence-gate",
           scope: "global",
-          agent: "*",
         }),
       },
       {
         label: "Install the whole catalogue",
         command: buildSkillCommand({ action: "install-all", scope: "project" }),
+      },
+      {
+        label: "Remove every installed skill from this project",
+        command: buildSkillCommand({ action: "uninstall", scope: "project" }),
       },
     ],
   },
@@ -63,7 +74,6 @@ const installMethods = [
           action: "install-repository",
           skill: "bespoke-quality-workflow",
           scope: "project",
-          agent: "*",
         }),
       },
     ],
@@ -82,6 +92,12 @@ const installMethods = [
 ];
 
 const troubleshooting = [
+  {
+    symptom: "Installing filled my project root with 50+ dot-directories",
+    cause:
+      "--agent '*' means every agent the CLI knows, not every agent you have. 19 of its 75 agents share the portable .agents/skills directory; the other 56 each own a private one, so the flag asks for 57 directories. Installing from a git or local source quietly skips agents whose directory is not already in the project, but installing from a well-known discovery endpoint — which is how this domain serves skills — has no such guard and creates all of them.",
+    fix: "Name the agents you run instead: --agent 'claude-code' 'universal' covers Claude Code plus every portable client. To clean up an affected project, run npx skills remove --all, then delete the leftover empty <agent>/skills directories; removal empties them but does not delete the shells. Note that npx skills remove --agent '*' does not work — '*' is rejected before the wildcard is expanded, so --all is the only wildcard removal.",
+  },
   {
     symptom: "No well-known skills found; trying direct download…",
     cause:
@@ -116,7 +132,32 @@ const troubleshooting = [
     symptom: "An --agent style flag seems to be ignored",
     cause:
       "The only agent flag is --agent (-a). An unrecognised flag such as --claude is silently discarded, and the CLI then falls back to installing into every detected agent.",
-    fix: "Use --agent <name>, for example --agent claude-code, or --agent '*' when you genuinely want all of them.",
+    fix: "Use --agent <name>, for example --agent claude-code. The flag also takes a space-separated list, so --agent 'claude-code' 'universal' is one flag with two targets.",
+  },
+  {
+    symptom: "--yes installed to agents I have never used",
+    cause:
+      "When no agent directory is detected on the machine, --yes has no selection to confirm and falls back to every known agent. Environments where agent state lives outside the home directory — fresh containers, CI runners, some desktop app installs — hit this reliably.",
+    fix: "Always pair --yes with an explicit --agent. The combination is only unsafe when the agent list is left for the CLI to guess.",
+  },
+];
+
+const installLocations = [
+  {
+    directory: ".agents/skills",
+    agents:
+      "Amp, Antigravity, Cline, Codex, Cursor, Deep Agents, Dexto, Firebender, Gemini CLI, GitHub Copilot, Kimi Code CLI, Loaf, OpenCode, Replit, Warp, Zed",
+    note: "The portable location. One copy of the skill lives here and this is the only directory that ever holds real files.",
+  },
+  {
+    directory: ".claude/skills",
+    agents: "Claude Code",
+    note: "Symlinked to the copy in .agents/skills. On Windows the link is a directory junction, and if the link cannot be created the CLI writes a full copy instead.",
+  },
+  {
+    directory: "<agent>/skills",
+    agents: "Each of the 56 agents that do not read .agents/skills",
+    note: "Only created when you name that agent, or when you pass --agent '*'. Every one is a symlink back to .agents/skills, so the content is not duplicated — but the directory is real and it will show up in your file explorer and your diffs.",
   },
 ];
 
@@ -129,7 +170,12 @@ const faqs = [
   {
     question: "Which agents can run these skills?",
     answer:
-      "Any client that reads the portable Agent Skills package format. The CLI writes into the agent directories it detects on your machine; --agent '*' targets all of them.",
+      "Any client that reads the portable Agent Skills package format. Most of them read the shared .agents/skills directory, which --agent 'universal' targets; agents with their own directory, such as Claude Code, need naming. Reserve --agent '*' for the rare case where you genuinely want all 75.",
+  },
+  {
+    question: "Why does one install create more than one directory?",
+    answer:
+      "Because agents disagree about where skills live. The CLI writes the real files once into .agents/skills and symlinks each named agent's own directory at it, so a second directory is a link rather than a second copy. The count follows --agent exactly.",
   },
   {
     question: "What is the difference between project and global installation?",
@@ -193,6 +239,31 @@ export default function DocsPage() {
         </section>
       ))}
 
+      <section className="docs-section" id="install-locations">
+        <h2>Where the files land</h2>
+        <p className="muted">
+          The CLI writes one copy of a skill and links every other agent to it. Which directories
+          appear in your project is decided entirely by <code>--agent</code>, so choose it
+          deliberately: <code>--agent &apos;*&apos;</code> is 75 agents, not the ones you have.
+        </p>
+        <dl className="metadata-list">
+          {installLocations.map((location) => (
+            <div key={location.directory}>
+              <dt>
+                <code>{location.directory}</code>
+              </dt>
+              <dd>
+                {location.agents}. {location.note}
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <p className="muted">
+          Global installs follow the same rule against user-level directories instead of the
+          project.
+        </p>
+      </section>
+
       <section className="docs-section" id="troubleshooting">
         <h2>Troubleshooting</h2>
         <p className="muted">
@@ -230,8 +301,8 @@ export default function DocsPage() {
         <p>
           BAS packages follow the portable Agent Skills format and are published through the
           standard well-known discovery endpoints, so any conforming client can resolve them. The
-          public builder exercises the current open Skills CLI with all-agent and Codex targets; no
-          wider provider execution claim is made.
+          public builder exercises the current open Skills CLI with portable, Claude Code, and
+          all-agent targets; no wider provider execution claim is made.
         </p>
         <dl className="metadata-list">
           <div>

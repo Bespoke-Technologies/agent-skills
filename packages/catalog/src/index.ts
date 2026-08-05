@@ -1,6 +1,9 @@
 export { loadCatalog } from "./load.js";
 export {
   BAS_AGENTS,
+  BAS_CANONICAL_SKILLS_DIR,
+  BAS_DEFAULT_AGENTS,
+  BAS_REPOSITORY_URL,
   BAS_SOURCE_URL,
   buildSkillCommand,
   type BasAgent,

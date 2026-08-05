@@ -236,7 +236,6 @@ export function CatalogueExplorer({
                     action: "install",
                     skill: skill.slug,
                     scope: "project",
-                    agent: "*",
                   })}
                 />
               </div>

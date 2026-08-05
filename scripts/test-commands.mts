@@ -1,13 +1,13 @@
 import { execFile, execFileSync } from "node:child_process";
 import { createReadStream } from "node:fs";
-import { access, mkdtemp, readFile, realpath, rm, stat, symlink } from "node:fs/promises";
+import { access, mkdtemp, readdir, readFile, realpath, rm, stat, symlink } from "node:fs/promises";
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import { tmpdir } from "node:os";
 import { extname, join, normalize, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
-import { buildSkillCommand } from "../packages/catalog/src/commands.js";
+import { BAS_SOURCE_URL, buildSkillCommand } from "../packages/catalog/src/commands.js";
 import { loadCatalog } from "../packages/catalog/src/load.js";
 
 const execFileAsync = promisify(execFile);
@@ -73,7 +73,6 @@ for (const command of [
     action: "install",
     skill: "bespoke-quality-workflow",
     scope: "project",
-    agent: "*",
   }),
   buildSkillCommand({
     action: "install",
@@ -214,6 +213,51 @@ try {
   );
   if (fromOrigin !== canonicalSkill) {
     throw new Error("The archive installed over HTTP differs from the canonical skill");
+  }
+
+  /*
+   * The published install command must not scatter the project. Installing
+   * from a well-known endpoint skips the guard that a git or local source
+   * applies, so every agent named on the command line gets a real directory
+   * whether or not the user runs that agent — `--agent '*'` alone produced 54
+   * top-level directories here. Run the command the site actually publishes,
+   * against the real published index, and hold it to the directories it is
+   * supposed to create.
+   */
+  const scatterFixture = await mkdtemp(join(tmpdir(), "bas-install-footprint-"));
+  try {
+    const published = buildSkillCommand({
+      action: "install",
+      skill: "bespoke-evidence-gate",
+      scope: "project",
+    })
+      .replace(BAS_SOURCE_URL, originUrl)
+      .replace(/^npx /, "npx --yes ");
+    await runAsync(published, scatterFixture);
+    const created = (await readdir(scatterFixture)).filter((entry) => entry.startsWith(".")).sort();
+    const allowed = [".agents", ".claude"];
+    if (created.join(" ") !== allowed.join(" ")) {
+      throw new Error(
+        `The published install command created ${created.length} directories (${created.join(", ")}); expected exactly ${allowed.join(", ")}`,
+      );
+    }
+    await access(join(scatterFixture, ".agents", "skills", "bespoke-evidence-gate", "SKILL.md"));
+
+    process.stdout.write(
+      `Install footprint contract passed: the published command created ${created.join(" and ")} and nothing else.\n`,
+    );
+  } finally {
+    const resolvedScatterFixture = await realpath(scatterFixture);
+    const resolvedTemp = await realpath(tmpdir());
+    if (
+      !resolvedScatterFixture.startsWith(`${resolvedTemp}\\`) &&
+      !resolvedScatterFixture.startsWith(`${resolvedTemp}/`)
+    ) {
+      throw new Error(
+        `Refusing to clean an unexpected footprint fixture: ${resolvedScatterFixture}`,
+      );
+    }
+    await rm(scatterFixture, { recursive: true, force: true });
   }
 
   process.stdout.write(

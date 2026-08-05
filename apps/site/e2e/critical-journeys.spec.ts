@@ -51,15 +51,22 @@ test("command options and copy feedback are deterministic", async ({ page, conte
   await page.goto("/skills/bespoke-quality-workflow");
 
   const command = page.getByLabel("Generated command");
+  // The default must stay off the wildcard: --agent '*' creates one directory
+  // per known agent in the visitor's project root.
   await expect(command).toHaveAttribute(
     "data-command",
-    "npx skills add https://agent-skills.bespoketech.com.ng --agent '*' --skill bespoke-quality-workflow --yes",
+    "npx skills add https://agent-skills.bespoketech.com.ng --agent 'claude-code' 'universal' --skill bespoke-quality-workflow --yes",
+  );
+  await page.getByLabel("Target agent").selectOption("universal");
+  await expect(command).toHaveAttribute(
+    "data-command",
+    "npx skills add https://agent-skills.bespoketech.com.ng --agent 'universal' --skill bespoke-quality-workflow --yes",
   );
   await page.getByLabel("Installation scope").selectOption("global");
-  await page.getByLabel("Target agent").selectOption("codex");
+  await page.getByLabel("Target agent").selectOption("all");
   await expect(command).toHaveAttribute(
     "data-command",
-    "npx skills add https://agent-skills.bespoketech.com.ng --global --agent 'codex' --skill bespoke-quality-workflow --yes",
+    "npx skills add https://agent-skills.bespoketech.com.ng --global --agent '*' --skill bespoke-quality-workflow --yes",
   );
   await page.getByRole("button", { name: "Copy command" }).click();
   await expect(page.getByRole("status", { name: "Copy feedback" })).toHaveText("Command copied.");
